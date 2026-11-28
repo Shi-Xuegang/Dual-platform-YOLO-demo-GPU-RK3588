@@ -1,0 +1,91 @@
+﻿{
+  "01": {
+    "yolo": {
+      "model_file": "smoke_yolo26n_1016.pt",
+      "confidence": 0.3,
+      "fps": 5,
+      "stream_fps": 10,
+      "default_nvr_id": 1787623574313,
+      "default_nvr_id_2": 1787623574314,
+      "default_plate_nvr_id": null,
+      "input_size": 640,
+      "nms_thresh": 0.45,
+      "draw_config": {
+        "box_color": "#FF0000",
+        "label_name": "黑烟",
+        "label_text_color": "#FFFFFF",
+        "label_bg_color": "#FF0000",
+        "box_line_width": 2
+      }
+    },
+    "nvr": [
+      {
+        "ip": "192.168.0.10",
+        "port": 554,
+        "account": "admin",
+        "password": "CHANGE_ME",
+        "channel": 1,
+        "streamType": "main",
+        "rtspUrl": "rtsp://admin:CHANGE_ME@192.168.0.10:554/stream2/main",
+        "status": "normal",
+        "id": 1787623574313,
+        "role": "smoke1"
+      },
+      {
+        "ip": "192.168.0.10",
+        "port": 554,
+        "account": "admin",
+        "password": "CHANGE_ME",
+        "channel": 2,
+        "streamType": "main",
+        "rtspUrl": "rtsp://admin:CHANGE_ME@192.168.0.10:554/stream2/main",
+        "status": "normal",
+        "id": 1787623574314,
+        "role": "smoke2"
+      }
+    ]
+  },
+  "02": {
+    "yolo": {
+      "model_file": "smoke_yolo26n_1016.pt",
+      "confidence": 0.3,
+      "fps": 5,
+      "stream_fps": 10,
+      "default_nvr_id": null,
+      "default_nvr_id_2": null,
+      "default_plate_nvr_id": null,
+      "input_size": 640,
+      "nms_thresh": 0.45,
+      "draw_config": {
+        "box_color": "#FF0000",
+        "label_name": "黑烟",
+        "label_text_color": "#FFFFFF",
+        "label_bg_color": "#FF0000",
+        "box_line_width": 2
+      }
+    },
+    "nvr": []
+  },
+  "03": {
+    "yolo": {
+      "model_file": "smoke_yolo26n_1016.pt",
+      "confidence": 0.3,
+      "fps": 5,
+      "stream_fps": 10,
+      "default_nvr_id": null,
+      "default_nvr_id_2": null,
+      "default_plate_nvr_id": null,
+      "input_size": 640,
+      "nms_thresh": 0.45,
+      "draw_config": {
+        "box_color": "#FF0000",
+        "label_name": "黑烟",
+        "label_text_color": "#FFFFFF",
+        "label_bg_color": "#FF0000",
+        "box_line_width": 2
+      }
+    },
+    "nvr": []
+  }
+}
+

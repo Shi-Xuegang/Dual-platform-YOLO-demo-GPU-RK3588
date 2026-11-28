@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "sample_every_n": 5,
+  "mean_gray_min": 40,
+  "mean_gray_max": 220,
+  "over_expose_ratio_max": 0.05,
+  "under_expose_ratio_max": 0.05,
+  "over_thresh": 250,
+  "under_thresh": 10,
+  "unreadable_ratio": 0.35,
+  "limited_ratio": 0.15,
+  "comment": "一期画质：mean_gray 40-220；近黑像素占比只作「受限」；已检出黑烟时不标不可判读；有烟且均灰在舒适区(约60-200)时白底板过亮/烟致近黑不再标受限"
+}

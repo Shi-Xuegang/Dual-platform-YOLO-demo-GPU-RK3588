@@ -1,0 +1,13 @@
+﻿# GPU 版依赖（RTX 3060 / CUDA）
+# PyTorch 请按本机 CUDA 版本单独安装，例如：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+flask>=2.3
+flask-cors>=4.0
+flask-sock>=0.7
+ultralytics>=8.0
+opencv-python-headless>=4.8
+numpy>=1.24
+Pillow>=10.0
+psutil>=5.9
+# 可选：车牌 OCR
+# rapidocr-onnxruntime

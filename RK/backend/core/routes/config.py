@@ -1,0 +1,173 @@
+"""配置管理路由"""
+from flask import request, jsonify
+
+from config import (
+    DEFAULT_MODEL, MODEL_DIR, find_model, list_available_models,
+    save_config_to_file, CONFIG_FILE,
+)
+from engines import create_engine, INFERENCE_BACKEND
+from services.state import yolo_config
+from services.line_store import get_line_yolo, normalize_line, save_line_yolo
+from services.frame_quality import (
+    load_quality_config, save_quality_config, get_quality_config_defaults,
+)
+from services.station_config import (
+    load_station_config, save_station_config, get_station_defaults,
+)
+
+
+def register_config_routes(app):
+    """注册配置管理路由"""
+
+    def _yolo_view(source):
+        config_data = dict(source)
+        config_data.setdefault("stream_fps", DEFAULT_MODEL.get("stream_fps", 25))
+        config_data.setdefault("default_nvr_id", DEFAULT_MODEL.get("default_nvr_id"))
+        config_data.setdefault("fps", DEFAULT_MODEL.get("fps", 10))
+        config_data["available_models"] = list_available_models()
+        config_data["model_dir"] = MODEL_DIR
+        return config_data
+
+    @app.route("/api/config/yolo", methods=["GET"])
+    def get_yolo_config():
+        line = normalize_line(request.args.get("line"))
+        source = get_line_yolo(line) if line else yolo_config
+        data = _yolo_view(source)
+        if line:
+            data["line"] = line
+        return jsonify({"status": "ok", "data": data})
+
+    @app.route("/api/config/yolo", methods=["POST"])
+    def save_yolo_config():
+        global yolo_config
+        data = request.get_json(silent=True)
+        if not data:
+            return jsonify({"status": "error", "message": "无效的配置数据"}), 400
+        line = normalize_line(request.args.get("line") or data.get("line"))
+        if line:
+            saved = save_line_yolo(line, data)
+            view = _yolo_view(saved)
+            view["line"] = line
+            return jsonify({"status": "ok", "data": view, "saved_to": f"line_profiles.json#{line}"})
+        yolo_config.update(data)
+        save_config_to_file(yolo_config)
+        return jsonify({"status": "ok", "data": yolo_config, "saved_to": CONFIG_FILE})
+
+    @app.route("/api/config/quality", methods=["GET"])
+    def get_quality_config_api():
+        """读取画质/可判读阈值（来自 quality_config.json）。"""
+        cfg = load_quality_config(force=True)
+        return jsonify({
+            "status": "ok",
+            "data": cfg,
+            "defaults": get_quality_config_defaults(),
+        })
+
+    @app.route("/api/config/quality", methods=["POST"])
+    def save_quality_config_api():
+        """保存画质/可判读阈值，写入 quality_config.json 并刷新缓存。"""
+        data = request.get_json(silent=True)
+        if not data:
+            return jsonify({"status": "error", "message": "无效的画质配置"}), 400
+        try:
+            saved = save_quality_config(data)
+        except Exception as exc:
+            return jsonify({"status": "error", "message": f"保存失败: {exc}"}), 500
+        return jsonify({
+            "status": "ok",
+            "data": saved,
+            "saved_to": "quality_config.json",
+            "message": "画质阈值已保存，下次检测任务生效",
+        })
+
+    @app.route("/api/config/features", methods=["GET"])
+    def get_runtime_features():
+        """页面可读的功能开关（无需管理员）。"""
+        from services.exchange_store import is_plate_recognition_enabled, load_exchange_config
+        cfg = load_exchange_config()
+        try:
+            max_infer = max(1, min(3, int(cfg.get("maxInferConcurrent") or 3)))
+        except (TypeError, ValueError):
+            max_infer = 3
+        mode = str(cfg.get("rknnLoadMode") or "single").strip().lower()
+        if mode not in ("auto", "single", "multi"):
+            mode = "single"
+        return jsonify({
+            "status": "ok",
+            "data": {
+                "plateRecognitionEnabled": is_plate_recognition_enabled(),
+                "maxInferConcurrent": max_infer,
+                "rknnLoadMode": mode,
+                "detectEnabled": bool(cfg.get("detectEnabled", True)),
+            },
+        })
+
+    @app.route("/api/config/station", methods=["GET"])
+    def get_station_config_api():
+        cfg = load_station_config(force=True)
+        return jsonify({
+            "status": "ok",
+            "data": cfg,
+            "defaults": get_station_defaults(),
+        })
+
+    @app.route("/api/config/station", methods=["POST"])
+    def save_station_config_api():
+        data = request.get_json(silent=True)
+        if not data:
+            return jsonify({"status": "error", "message": "无效的站点配置"}), 400
+        try:
+            saved = save_station_config(data)
+        except Exception as exc:
+            return jsonify({"status": "error", "message": f"保存失败: {exc}"}), 500
+        return jsonify({
+            "status": "ok",
+            "data": saved,
+            "saved_to": "station_config.json",
+            "message": "站点配置已保存，下次创建上报记录生效",
+        })
+
+    @app.route("/api/config/yolo/test-load", methods=["POST"])
+    def test_load_model():
+        data = request.get_json(silent=True) or {}
+        model_file = data.get("model_file", "") or yolo_config.get("model_file", "")
+        if not model_file:
+            return jsonify({"status": "error", "message": "未指定模型文件"}), 400
+
+        full_path = find_model(model_file)
+        if not full_path:
+            available = list_available_models()
+            msg = f"模型文件未找到: {model_file}\n"
+            msg += f"模型搜索目录: {MODEL_DIR}\n"
+            if available:
+                msg += f"可用模型: {', '.join(available)}"
+            else:
+                msg += "models/ 目录下暂无模型文件（.rknn）"
+            return jsonify({"status": "error", "message": msg, "available_models": available}), 404
+
+        try:
+            engine = create_engine(
+                model_path=full_path,
+                conf_thresh=yolo_config.get("confidence", 0.3),
+                nms_thresh=yolo_config.get("nms_thresh", 0.45),
+                npu_role="default",
+            )
+            model_info = {
+                "status": "ok",
+                "message": f"模型加载成功: {full_path}",
+                "model_path": full_path,
+                "mode": INFERENCE_BACKEND.upper(),
+                "num_classes": engine.num_classes,
+                "class_names": engine.class_names,
+                "output_format": engine.output_format,
+                "imgsz": engine.imgsz,
+                "yolo_version": engine.yolo_version,
+                "has_config": bool(engine.model_config),
+                "config_file": engine.model_config.get("_config_file", "") if engine.model_config else ""
+            }
+            engine.release()
+            return jsonify(model_info)
+        except RuntimeError as e:
+            return jsonify({"status": "error", "message": str(e)}), 500
+        except Exception as e:
+            return jsonify({"status": "error", "message": f"模型加载失败: {str(e)}"}), 500

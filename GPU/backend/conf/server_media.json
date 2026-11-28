@@ -1,0 +1,4 @@
+{
+  "roots": [],
+  "_comment": "一般不用改：程序会自动发现 /media、/run/media、/mnt 下已挂载的 U 盘。仅当自动发现不到时，再在 roots 里手写 path。"
+}

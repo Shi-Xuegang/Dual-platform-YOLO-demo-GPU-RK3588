@@ -1,0 +1,40 @@
+{
+  "lines": {
+    "01": {
+      "baseUrl": "http://192.168.40.133:21345/",
+      "relPath": "",
+      "sinceDatetime": "2026-09-21 12:00:00",
+      "line": "01",
+      "pollIntervalSec": 15,
+      "stableWaitSec": 3,
+      "retainHours": 168,
+      "maxUploadsGb": 20,
+      "allowForegroundInterrupt": false,
+      "previewLimit": 500
+    },
+    "02": {
+      "baseUrl": "http://192.168.40.133:21345/",
+      "relPath": "",
+      "sinceDatetime": "2026-09-21 12:00:00",
+      "line": "02",
+      "pollIntervalSec": 15,
+      "stableWaitSec": 3,
+      "retainHours": 168,
+      "maxUploadsGb": 20,
+      "allowForegroundInterrupt": false,
+      "previewLimit": 500
+    },
+    "03": {
+      "baseUrl": "http://192.168.40.133:21345/",
+      "relPath": "",
+      "sinceDatetime": "2026-09-21 12:00:00",
+      "line": "03",
+      "pollIntervalSec": 15,
+      "stableWaitSec": 3,
+      "retainHours": 168,
+      "maxUploadsGb": 20,
+      "allowForegroundInterrupt": false,
+      "previewLimit": 500
+    }
+  }
+}

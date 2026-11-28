@@ -1,0 +1,12 @@
+{
+  "stationCode": "31010501",
+  "stationName": "检测站",
+  "lineName": "线1",
+  "lines": [
+    {"lineCode": "1", "lineName": "线1"},
+    {"lineCode": "2", "lineName": "线2"},
+    {"lineCode": "3", "lineName": "线3"}
+  ],
+  "clockSkewWarnSec": 5,
+  "comment": "站点编码等现场可改；时钟偏差告警阈值单位为秒"
+}

@@ -1,0 +1,16 @@
+{
+    "version": "yolo26",
+    "imgsz": 640,
+    "num_classes": 1,
+    "class_names": {
+        "0": "black_smoke"
+    },
+    "platform": "rk3588",
+    "conf_thresh": 0.25,
+    "nms_thresh": 0.45,
+    "max_det": 300,
+    "input_layout": "nhwc",
+    "color_space": "rgb",
+    "normalize": [0.0, 0.00392156862745098],
+    "output_format": "nmsed"
+}

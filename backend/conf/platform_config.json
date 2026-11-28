@@ -1,0 +1,7 @@
+{
+  "mode": "mock",
+  "url": "",
+  "timeoutSec": 15,
+  "slaSecAfterDetectDone": 120,
+  "comment": "mode: mock|http|off；平台未对接前用 mock，流程保留"
+}

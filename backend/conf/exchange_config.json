@@ -1,0 +1,11 @@
+{
+  "mysql": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "database": "rk_detect",
+    "charset": "utf8mb4"
+  },
+  "comment": "仅保留 MySQL 启动连接；A4/A5/安全/磁盘等业务配置在库表 heiyan_setting（cfg_key=exchange）。密码见 mysql_secret.json 或环境变量。"
+}

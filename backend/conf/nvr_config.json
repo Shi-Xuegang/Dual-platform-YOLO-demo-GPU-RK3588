@@ -1,0 +1,13 @@
+﻿[
+  {
+    "ip": "192.168.0.10",
+    "port": 554,
+    "account": "admin",
+    "password": "CHANGE_ME",
+    "channel": 1,
+    "streamType": "main",
+    "rtspUrl": "rtsp://admin:CHANGE_ME@192.168.0.10:554/stream1/main",
+    "status": "normal",
+    "id": 1
+  }
+]

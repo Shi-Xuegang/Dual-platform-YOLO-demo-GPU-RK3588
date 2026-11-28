@@ -1,0 +1,8 @@
+# 仓库根提示文件：实际安装请用 backend/conf/requirements.txt
+#
+# 【公共】flask / opencv / numpy / Pillow / psutil / pymysql
+# 【GPU 另装】torch + torchvision(CUDA) + ultralytics
+# 【RK3588 另装】rknnlite / rknn-toolkit-lite2（板端）
+#
+# 现场部署只上传 backend/，不要把本文件当作板端唯一清单。
+-r backend/conf/requirements.txt

@@ -1,0 +1,9 @@
+﻿# RK3588 部署依赖（与 backend/requirements.txt 保持一致）
+# rknnlite 需在 RK3588 设备上单独安装，参见 backend/rk3588_setup.sh
+flask>=3.0
+flask-cors>=4.0
+flask-sock>=0.6
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+psutil>=5.9

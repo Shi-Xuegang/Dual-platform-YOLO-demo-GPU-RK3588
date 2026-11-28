@@ -1,0 +1,19 @@
+{
+  "model_file": "smoke_yolo26n_1016.pt",
+  "confidence": 0.30,
+  "fps": 5,
+  "stream_fps": 10,
+  "default_nvr_id": null,
+  "default_plate_nvr_id": null,
+  "input_size": 640,
+  "nms_thresh": 0.45,
+  "gallery_min_interval_sec": 0.5,
+  "gallery_soft_max": 150,
+  "draw_config": {
+    "box_color": "#FF0000",
+    "label_name": "黑烟",
+    "label_text_color": "#FFFFFF",
+    "label_bg_color": "#FF0000",
+    "box_line_width": 2
+  }
+}

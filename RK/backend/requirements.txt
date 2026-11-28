@@ -1,0 +1,2 @@
+# 兼容入口：正式依赖见 conf/requirements.txt
+-r conf/requirements.txt

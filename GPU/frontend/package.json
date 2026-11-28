@@ -1,0 +1,29 @@
+{
+  "name": "black-smoke-detection-system",
+  "version": "1.0.0",
+  "description": "机动车黑烟尾气检测系统 - GPU (CUDA / .pt)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:prod": "vite build --outDir ../backend/static",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.38",
+    "element-plus": "^2.7.6",
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.7.2",
+    "jszip": "^3.10.1",
+    "file-saver": "^2.0.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.2",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vue-tsc": "^2.0.29",
+    "mockjs": "^1.1.0",
+    "@types/file-saver": "^2.0.7"
+  }
+}

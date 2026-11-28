@@ -1,0 +1,13 @@
+﻿# RK3588 版依赖（NPU / RKNN）
+# rknnlite 需在板端单独安装（rknn-toolkit-lite2），不要用 GPU 的 torch/ultralytics
+flask>=2.3
+flask-cors>=4.0
+flask-sock>=0.7
+opencv-python-headless>=4.8
+numpy>=1.24
+Pillow>=10.0
+psutil>=5.9
+pymysql>=1.1
+# 车牌 OCR：请在 aarch64 板端安装对应 wheel，或：
+#   pip install rapidocr-onnxruntime onnxruntime
+# 注意：vendor/ocr_wheels 内若为 x86_64 wheel，不能在 RK3588 上直接安装

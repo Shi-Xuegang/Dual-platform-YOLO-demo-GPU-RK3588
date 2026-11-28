@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+uploads/
+outputs/
+!outputs/.gitkeep
+mysql_secret.json
+conf/mysql_secret.json
+*.secret.json
+.env
+.env.*
+# 联调台账，勿整包带上现场
+data/report_records.json
+data/exchange_sessions.json
+data/plate_*.json

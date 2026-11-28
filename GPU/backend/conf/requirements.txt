@@ -1,0 +1,16 @@
+﻿# GPU 版依赖（RTX 3060 / CUDA）
+# PyTorch 请按本机 CUDA 版本单独安装，例如：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+flask>=2.3
+flask-cors>=4.0
+flask-sock>=0.7
+ultralytics>=8.0
+opencv-python-headless>=4.8
+numpy>=1.24
+Pillow>=10.0
+psutil>=5.9
+pymysql>=1.1
+# 车牌 OCR：服务器无外网时不要 pip 在线安装。
+# 请上传 vendor/ocr_wheels 后执行：
+#   pip install --no-index --find-links=vendor/ocr_wheels --no-deps rapidocr-onnxruntime onnxruntime pyclipper shapely six pyyaml tqdm coloredlogs flatbuffers protobuf sympy mpmath packaging humanfriendly colorama
+# 或直接 ./start.sh（会自动从本地 wheel 安装）

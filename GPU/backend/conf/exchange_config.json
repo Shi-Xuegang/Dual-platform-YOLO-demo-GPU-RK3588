@@ -1,0 +1,103 @@
+{
+  "jcztStart": "JC010",
+  "jcztEnd": "JC020",
+  "detectMode": "auto",
+  "detectEnabled": true,
+  "autoPush": true,
+  "defaultFxfs": "1",
+  "vehicleScheme": "http",
+  "vehicleHost": "192.168.40.88",
+  "vehiclePort": 19003,
+  "vehicleProjectName": "vehicle-smoke",
+  "vehicleApiPrefix": "works/v1",
+  "vehicleResultsUrl": "",
+  "vehicleUploadUrl": "",
+  "timeoutSec": 15,
+  "maxInferConcurrent": 3,
+  "pushMaxRetry": 3,
+  "pushAutoRetry": true,
+  "pushRetryIntervalsSec": [
+    30,
+    120,
+    300
+  ],
+  "pushRetryScanSec": 60,
+  "outputsMaxSizeMb": 5120,
+  "outputsRetentionDays": 7,
+  "outputsDiskWarnPercent": 85,
+  "videoJc020Async": true,
+  "videoJobWaitSec": 1800,
+  "videoDetectTimeoutSec": 1200,
+  "nvrPlayback": {
+    "vendor": "hikvision",
+    "maxDurationSec": 900,
+    "downloadTimeoutSec": 90,
+    "playbackStreamType": "main",
+    "timeMode": "local_z",
+    "trySubStream": false
+  },
+  "mysql": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "heiyan_app",
+    "password": "",
+    "database": "heiyan_detect",
+    "charset": "utf8mb4"
+  },
+  "security": {
+    "enabled": true,
+    "jwtEnabled": true,
+    "ipEnabled": true,
+    "redisCheck": false,
+    "signingKey": "",
+    "token": "",
+    "allowIps": [
+      "127.0.0.1",
+      "192.168.40.88",
+      "192.168.40."
+    ],
+    "protectPrefixes": [
+      "/heiyan/"
+    ],
+    "redis": {
+      "host": "192.168.40.88",
+      "port": 6379,
+      "password": "",
+      "db": 0
+    },
+    "outbound": {
+      "mode": "none",
+      "bearerToken": "",
+      "oauthTokenUrl": "",
+      "clientId": "browser",
+      "clientSecret": "",
+      "username": "",
+      "password": ""
+    }
+  },
+  "defaultSampleVideo": "明显1.mp4",
+  "lineBindings": {
+    "01": {
+      "nvrId": 1787623574313,
+      "nvrId2": 1787623574314,
+      "sampleVideo": "明显1.mp4"
+    },
+    "1": {
+      "nvrId": 1787623574313,
+      "nvrId2": 1787623574314,
+      "sampleVideo": "明显1.mp4"
+    },
+    "02": {
+      "nvrId": null,
+      "nvrId2": null,
+      "sampleVideo": "明显1.mp4"
+    },
+    "03": {
+      "nvrId": null,
+      "nvrId2": null,
+      "sampleVideo": "明显1.mp4"
+    }
+  },
+  "comment": "密码放 conf/mysql_secret.json 或环境变量 HEIYAN_MYSQL_PASSWORD。security：JWT+IP，只保护 /heiyan/*；Redis 验票默认车检机 192.168.40.88；enabled=true 启用。出站 A4/A5 见 security.outbound（none/static/oauth）。"
+}

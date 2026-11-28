@@ -1,0 +1,4 @@
+# 黑烟系统：U 盘分区就绪后自动挂载（即插即用）
+# 安装：bash conf/install_usb_automount.sh
+ACTION=="add", KERNEL=="sd[a-z][0-9]*", ENV{ID_FS_USAGE}=="filesystem", \
+  RUN+="/bin/bash /home/xx7x/server/backend/conf/automount_usb.sh /dev/%k"

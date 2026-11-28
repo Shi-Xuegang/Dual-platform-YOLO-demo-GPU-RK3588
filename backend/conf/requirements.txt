@@ -1,0 +1,20 @@
+﻿# 烟尘检测系统 - 公共依赖（GPU / RK3588 二合一）
+# 推理栈按现场平台另行安装，不要两套同时强制装进同一环境：
+#
+# 【GPU】PyTorch + Ultralytics（按本机 CUDA 版本）：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   pip install ultralytics>=8.0
+#
+# 【RK3588】板端安装 rknn-toolkit-lite2 / rknnlite（勿装 x86 的 torch）
+#
+flask>=2.3
+flask-cors>=4.0
+flask-sock>=0.7
+opencv-python-headless>=4.8
+numpy>=1.24
+Pillow>=10.0
+psutil>=5.9
+pymysql>=1.1
+# 车牌 OCR：
+# - GPU/x86：可用 vendor/ocr_wheels 离线安装
+# - RK3588/aarch64：请安装对应架构 wheel，勿直接用 x86_64 wheel

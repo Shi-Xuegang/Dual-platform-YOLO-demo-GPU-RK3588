@@ -1,0 +1,64 @@
+# 依赖与构建
+**/node_modules/
+frontend/dist/
+**/__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# 密钥与口令（绝不入库）
+**/mysql_secret.json
+**/账号密码.txt
+**/*账号密码*
+**/运维速查.txt
+
+# 编辑器 / Agent / 系统
+.cursor/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*.docx
+*.swp
+.git.bak_old_history/
+
+# 运行时数据与日志
+**/uploads/**
+!**/uploads/.gitkeep
+**/work_uploads/**
+**/outputs/**
+!**/outputs/.gitkeep
+**/logs/**
+**/heiyan/
+**/data/
+**/inbox/**
+*.log
+
+# 大模型权重（体积大，按需本地放置）
+**/models/**/*.pt
+**/models/**/*.rknn
+**/models/**/*.onnx
+**/models/**/*.engine
+!**/models/**/.gitkeep
+!**/models/**/README.md
+
+# 学习笔记等本地材料（可能含现场信息）
+GPU/实习学习笔记.md
+GPU/技术学习文档.md
+
+# 本地脱敏临时脚本（勿上传）
+tools_scrub_*.py
+
+# 压缩包 / 临时
+*.zip
+*.7z
+*.rar
+*.part
+# 额外：口令/现场笔记/转换机账号
+**/WSL用户和密码.txt
+**/*用户和密码*
+**/使用说明.txt
+GPU/AGENTS.md
+RK/AGENTS.md
+# OCR 离线 wheel 体积大（现场按 README 自备；若不需要上传可保持忽略）
+# **/vendor/ocr_wheels/*.whl
